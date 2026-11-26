@@ -1,0 +1,60 @@
+.frame {
+  --line: #e5e5e5;
+  --muted: #737373;
+  --surface: #fafafa;
+  --ink: #262626;
+  --secondary: #b8b8b8;
+  margin: 32px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.frame *, .frame *::before, .frame *::after { box-sizing: border-box; }
+.heading { margin: 0; font-size: 14px; }
+.headingRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.replay { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 0; color: var(--muted); background: transparent; border: 0; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.replay:hover { color: inherit; }
+.frame button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.stats > div { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.stats span { display: block; color: var(--muted); font-size: 11px; }
+.stats strong { display: block; margin-top: 4px; font-size: 18px; font-variant-numeric: tabular-nums; }
+.range { margin-top: 28px; }
+.rangeTrack { position: relative; height: 20px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--surface); }
+.rangeFill { position: absolute; top: 7px; left: 10%; width: 75%; height: 6px; border-radius: 3px; background: var(--secondary); }
+.medianMarker, .meanMarker { position: absolute; top: 2px; width: 2px; height: 16px; transform: translateX(-50%); }
+.medianMarker { left: 45%; background: var(--ink); }
+.meanMarker { left: 51.9%; background: #ff6f0f; }
+.rangeLabels { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart { display: grid; gap: 10px; font-variant-numeric: tabular-nums; }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 64px; align-items: center; gap: 12px; min-width: 0; }
+.rowLabel { font-size: 12px; overflow-wrap: anywhere; }
+.rowMeta { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.track { display: block; min-width: 0; height: 18px; border-left: 1px solid var(--line); background: var(--surface); }
+.bar { display: block; width: 100%; height: 100%; transform-origin: left center; transform: scaleX(var(--ratio)); border-radius: 0 2px 2px 0; }
+.primaryBar { background: #ff6f0f; }
+.secondaryBar { background: var(--secondary); }
+.chart[data-animate='true'] .bar { animation: drawBar 620ms cubic-bezier(.16, 1, .3, 1) both; }
+.rowValue { text-align: right; font-size: 12px; white-space: nowrap; }
+.axis { display: flex; justify-content: space-between; margin: 12px 76px 0 124px; border-top: 1px solid var(--line); padding-top: 8px; color: var(--muted); font-size: 11px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 16px; }
+.choice { min-height: 34px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.choice:hover, .choice[aria-pressed='true'] { border-color: var(--ink); background: var(--surface); }
+.response { padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.responseHeading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 12px; }
+.responseHeading strong { color: #ff6f0f; font-size: 16px; white-space: nowrap; }
+.response p { margin: 10px 0 0; font-size: 13px; }
+@keyframes drawBar { from { transform: scaleX(0); } to { transform: scaleX(var(--ratio)); } }
+@media (max-width: 480px) {
+  .frame { padding: 16px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row { grid-template-columns: 78px minmax(0, 1fr) 60px; gap: 8px; }
+  .axis { margin-left: 86px; margin-right: 68px; }
+}
+@media (pointer: coarse) { .replay, .choice { min-height: 44px; } }
+:global(html[data-theme="dark"]) .frame { --line: #262626; --muted: #a3a3a3; --surface: #111111; --ink: #ededed; --secondary: #737373; }
+@media (prefers-reduced-motion: reduce) { .frame *, .frame *::before, .frame *::after { animation: none !important; transition: none !important; } }
