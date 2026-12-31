@@ -7,6 +7,7 @@ import splitView from "./assets/experience-split-view.png";
 import chatPanel from "./assets/experience-chat-panel.png";
 import chatFailed from "./assets/experience-chat-failed.png";
 import letterDraft from "./assets/letter-draft-workspace.png";
+import { ArtifactDemo, GroundingDemo, GuidedDemo, ImeDemo, InterruptDemo, LiveRegionDemo, OptimisticDemo, ScrollDemo, StreamingStatusDemo } from "./visuals/ChatDemos";
 
 export const post = {
   title: "AI 채팅 UX, 무엇을 챙겨야 할까요?",
@@ -48,6 +49,8 @@ const STATUS_TEXT: Record<string, string> = {
 
 스트리밍에서 놓치기 쉬운 점이 하나 있습니다. 스트림은 중간에 끊길 수 있습니다. 끊긴 시점까지 화면에 보인 글을 결과로 믿으면, 저장되지 않은 답이 저장된 것처럼 보입니다. 그래서 `done` 이벤트가 와야만 끝난 것으로 보고, 끊기면 서버에 요청 상태를 다시 물어 실제로 저장된 것만 보여주게 했습니다.
 
+<StreamingStatusDemo />
+
 ## 2. 사용자가 언제든 끼어들 수 있게 합니다
 
 AI가 답을 쓰는 동안 사용자가 할 수 있는 일이 없으면, 원하지 않는 답을 끝까지 기다려야 합니다. Claude에는 이를 위한 기본 동작이 세 가지 있습니다.
@@ -57,6 +60,8 @@ AI가 답을 쓰는 동안 사용자가 할 수 있는 일이 없으면, 원하�
 - **Edit**: 보낸 메시지를 고쳐서 다시 보냅니다.
 
 여기에 실패한 메시지 옆에 다시 보내기 버튼을 두는 **Retry Affordance**, 메시지마다 보냄·실패·취소 상태를 붙이는 **Message Status**를 더하면, 사용자는 지금 대화가 어떤 상태인지 알고 다음 행동을 고를 수 있습니다.
+
+<InterruptDemo />
 
 <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px", alignItems: "start" }}>
   <Image src={chatPanel} alt="AI의 첫 질문과 후속 질문, 그리고 아래쪽의 빠른 답변 칩" sizes="(max-width: 672px) calc((100vw - 64px) / 2), 304px" style={{ width: "100%", height: "auto", margin: 0 }} />
@@ -73,6 +78,8 @@ AI가 답을 쓰는 동안 사용자가 할 수 있는 일이 없으면, 원하�
 
 이끌어 가는 대화에는 빠져나갈 길도 있어야 합니다. 답할 수 없는 질문 앞에서 대화가 멈추지 않게 하는 버튼을 **Escape Hatch**라고 부릅니다.
 
+<GuidedDemo />
+
 **메디수달에서는** 경험의 STAR(Situation·Task·Action·Result·Insight) 다섯 칸을 채우는 것이 목표라, Guided Conversation을 썼습니다. 첫 질문은 항상 "실습·수업·연구에서 직접 해본 일 하나를 편하게 이야기해 주세요. 작은 일도 괜찮아요."로 시작합니다. AI 질문마다 "병동 실습 중", "외래 검사실 실습 중" 같은 빠른 답변이 붙고, 맨 끝에는 항상 <strong>"잘 모르겠음 / 건너뛰기"</strong>가 있습니다. 건너뛴 답은 사실로 쓰는 답과 구분해 저장해서, 나중에 정리할 때 그 내용을 지어내지 않게 했습니다.
 
 ## 4. 대화와 결과물을 나눕니다
@@ -80,6 +87,8 @@ AI가 답을 쓰는 동안 사용자가 할 수 있는 일이 없으면, 원하�
 AI 채팅으로 문서나 코드처럼 남길 결과물을 만든다면, 결과물이 대화 속 말풍선에 묻히지 않게 해야 합니다. Claude의 **Artifacts**는 대화로 만든 결과물을 채팅 옆 별도 창에 띄우고, 대화를 이어가며 고치게 합니다. 이전 버전으로 돌아갈 수도 있습니다. 이렇게 채팅 옆에 결과물을 두는 구성을 **Canvas** 패턴이나 **Split View**라고 부르기도 합니다.
 
 결과물을 다루는 동작도 함께 챙겨야 합니다. 결과물을 복사하는 **Copy**, 문서에 반영하는 **Apply(Insert)**, 바뀐 부분을 보여주는 **Diff View**, 되돌리는 **Undo**가 있습니다.
+
+<ArtifactDemo />
 
 <figure>
   <Image src={splitView} alt="왼쪽에 STAR 다섯 칸 편집기, 오른쪽에 AI 대화 패널이 있는 경험 정리 화면" sizes="(max-width: 672px) calc(100vw - 48px), 624px" />
@@ -98,7 +107,11 @@ AI 답변은 틀릴 수 있습니다. 채팅 UX는 이 사실을 숨기지 않�
 - **Human-in-the-loop**: AI가 만든 결과를 사람이 확인한 뒤에 반영하는 흐름입니다.
 - **Usage Limits**: 남은 사용량과 다시 쓸 수 있는 시각을 알려 줍니다.
 
+<GroundingDemo />
+
 여기에 하나를 더하면, 보낸 메시지를 서버 응답 전에 먼저 화면에 띄우는 **Optimistic UI**를 쓸지도 정해야 합니다. 대부분의 채팅은 빠르게 느껴지도록 Optimistic UI를 씁니다. 하지만 저장 여부가 중요한 대화라면, 저장되지 않은 내용이 저장된 것처럼 보이는 편이 더 위험할 수 있습니다.
+
+<OptimisticDemo />
 
 <figure>
   <Image src={letterDraft} alt="왼쪽에 자소서 본문, 오른쪽에 확정 경험을 고르고 초안을 만드는 AI 초안 패널" sizes="(max-width: 672px) calc(100vw - 48px), 624px" />
@@ -130,7 +143,11 @@ onKeyDown={(event) => {
 }}
 ```
 
+<ImeDemo />
+
 스크롤은 새 답변이 오면 맨 아래를 따라가는 **Stick-to-bottom**이 기본입니다. 하지만 사용자가 이전 답을 읽으려고 위로 올렸는데 계속 아래로 끌려가면 읽을 수 없습니다. 그래서 위로 올리면 따라가기를 멈추는 **Scroll Lock**과, 그사이 새 답이 오면 아래로 돌아가는 **Jump to Latest** 버튼을 함께 둡니다.
+
+<ScrollDemo />
 
 모바일에서는 **Keyboard-aware Layout**도 필요합니다. iOS Safari는 키보드가 올라와도 페이지 레이아웃 크기를 바꾸지 않고 화면 아래를 덮습니다. 입력창이 키보드에 가려질 수 있습니다.
 
@@ -143,6 +160,8 @@ onKeyDown={(event) => {
 - **Live Region(`aria-live`, `role="status"`)**: 새 메시지와 상태 변화를 화면 낭독기에 알립니다. 스트리밍 중인 글 전체가 아니라 단계와 완성된 답만 한 번 읽어 주는 편이 좋습니다.
 - **Focus Management**: 메시지를 보낸 뒤, 패널을 열고 닫은 뒤 포커스가 어디로 갈지 정합니다.
 - **Reduced Motion**: 움직임 줄이기를 켠 사용자에게는 타이핑 애니메이션과 부드러운 스크롤을 줄입니다.
+
+<LiveRegionDemo />
 
 **메디수달에서는** 대화 전체를 다시 읽지 않도록, 화면 낭독기용 상태 영역을 따로 두고 단계 문구와 새 답만 한 번 읽어 주게 했습니다. Reduced Motion은 아직 따로 처리하지 않아서 다음 과제로 남겨 두었습니다.
 
