@@ -8,7 +8,7 @@ import styles from './chat.module.css';
 
 /* 모든 데모는 설명용 시뮬레이션입니다. 실제 AI를 호출하지 않으며, 시간 값도 설명을 위해 정한 값입니다. */
 
-function Frame({ title, hint, description, actions, children, rootRef }: {
+export function Frame({ title, hint, description, actions, children, rootRef }: {
   title: string; hint: string; description: string; actions?: ReactNode; children: ReactNode;
   rootRef?: React.RefObject<HTMLElement | null>;
 }) {
@@ -20,18 +20,18 @@ function Frame({ title, hint, description, actions, children, rootRef }: {
   </figure>;
 }
 
-function Restart({ label, onClick, disabled }: { label: string; onClick: () => void; disabled?: boolean }) {
+export function Restart({ label, onClick, disabled }: { label: string; onClick: () => void; disabled?: boolean }) {
   return <button className={styles.iconButton} type="button" title="처음부터" aria-label={`${label} 처음부터`} onClick={onClick} disabled={disabled}><RotateCcw size={15} /></button>;
 }
 
-function Window({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+export function Window({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return <div className={styles.window}>
     <div className={styles.windowHead}><span>{title}</span>{note && <small>{note}</small>}</div>
     {children}
   </div>;
 }
 
-function Dots() {
+export function Dots() {
   return <span className={styles.dots} aria-hidden="true"><i /><i /><i /></span>;
 }
 

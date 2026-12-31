@@ -12,7 +12,7 @@ import { ArtifactDemo, GroundingDemo, GuidedDemo, ImeDemo, InterruptDemo, LiveRe
 export const post = {
   title: "AI 채팅 UX, 무엇을 챙겨야 할까요?",
   description: "Claude의 채팅 화면에서 쓰는 이름을 기준으로 AI 채팅 UX 패턴을 정리하고, 직접 만든 서비스에 어떻게 적용했는지 실제 화면과 함께 살펴봅니다.",
-  date: "2026-12-31",
+  date: "2026-12-29",
 };
 
 import { getPostMetadata } from "@/lib/site";
@@ -163,7 +163,7 @@ onKeyDown={(event) => {
 
 <LiveRegionDemo />
 
-**메디수달에서는** 대화 전체를 다시 읽지 않도록, 화면 낭독기용 상태 영역을 따로 두고 단계 문구와 새 답만 한 번 읽어 주게 했습니다. Reduced Motion은 아직 따로 처리하지 않아서 다음 과제로 남겨 두었습니다.
+**메디수달에서는** 대화 전체를 다시 읽지 않도록, 화면 낭독기용 상태 영역을 따로 두고 단계 문구와 새 답만 한 번 읽어 주게 했습니다. 움직임 줄이기를 켠 사용자에게는 답변을 한 글자씩 보여주지 않고 한 번에 보여주며, "생각 중" 점 애니메이션과 패널 전환 효과도 멈춥니다.
 
 ## 정리하며
 
