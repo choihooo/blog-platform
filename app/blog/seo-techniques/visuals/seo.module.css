@@ -1,0 +1,24 @@
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; padding: 0; border: 0; font-size: 12px; }
+.group legend { float: left; min-width: 64px; margin-right: 4px; color: var(--muted); font-size: 11px; }
+.paths { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.path { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.path[aria-pressed='true'] { border-color: var(--primary); color: var(--primary); }
+.result { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+.cell { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 12px; line-height: 1.6; }
+.cell small { display: block; color: var(--muted); font-size: 11px; }
+.cell b { font-weight: 600; }
+.cell[data-tone='done'] b { color: var(--done); }
+.cell[data-tone='error'] b { color: var(--error); }
+.cell[data-tone='active'] b { color: var(--primary); }
+.flow { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.flow li { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 12px; line-height: 1.6; }
+.flow li[data-state='skip'] { opacity: .45; }
+.flow li b { flex-shrink: 0; min-width: 78px; font-weight: 600; }
+.flow li[data-tone='done'] b { color: var(--done); }
+.flow li[data-tone='error'] b { color: var(--error); }
+.flow li[data-tone='active'] b { color: var(--primary); }
+.url { display: flex; gap: 8px; margin-bottom: 10px; }
+.url input { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: inherit; font: inherit; font-size: 12px; }
+.code { overflow-wrap: anywhere; font-family: inherit; }
+.reasons { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+@media (max-width: 480px) { .result { grid-template-columns: 1fr; } }
